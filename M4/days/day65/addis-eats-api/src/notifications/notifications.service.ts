@@ -1,0 +1,114 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { MAILER } from '../common/mail/mail.constants';
+import type { MailerService, SendMailInput } from '../common/mail/mailer.types';
+import { UsersService } from '../users/users.service';
+import { RestaurantsService } from '../restaurants/restaurants.service';
+import { DishesService } from '../dishes/dishes.service';
+import type { Order } from '../orders/order.types';
+
+@Injectable()
+export class NotificationsService {
+  // Day 65 uses an in-memory sent set. Day 68's queue/database will make this durable across restarts.
+  private readonly sent = new Set<string>();
+  private readonly inFlight = new Map<string, Promise<void>>();
+
+  constructor(
+    @Inject(MAILER) private readonly mailer: MailerService,
+    private readonly users: UsersService,
+    private readonly restaurants: RestaurantsService,
+    private readonly dishes: DishesService,
+    private readonly config: ConfigService,
+    @InjectPinoLogger(NotificationsService.name) private readonly logger: PinoLogger,
+  ) {}
+
+  async orderPlaced(order: Order): Promise<void> {
+    const key = `order-confirmed:${order.id}`;
+    if (this.sent.has(key)) return;
+    const running = this.inFlight.get(key);
+    if (running) return running;
+
+    const work = this.sendOrderConfirmation(order, key)
+      .then(() => { this.sent.add(key); })
+      .catch((error: unknown) => {
+        const errorName = error instanceof Error ? error.name : 'UnknownError';
+        // Do not log provider error text: some providers echo the recipient address in errors.
+        this.logger.error({ orderId: order.id, errorName }, 'order confirmation failed');
+        // Do not mark as sent: a later retry may try again.
+      })
+      .finally(() => { this.inFlight.delete(key); });
+
+    this.inFlight.set(key, work);
+    return work;
+  }
+
+  private async sendOrderConfirmation(order: Order, idempotencyKey: string): Promise<void> {
+    // The recipient is loaded from the order's owner, never accepted from the request body.
+    const owner = await this.users.findById(order.customerId);
+    if (!owner) {
+      this.logger.error({ orderId: order.id, customerId: order.customerId }, 'order owner missing; confirmation not sent');
+      throw new Error('Order owner was not found');
+    }
+
+    const restaurant = this.restaurants.findOne(order.restaurantId);
+    const dishes = order.lines.length ? this.dishes.findByIds(order.lines.map((line) => line.dishId)) : [];
+    const dishById = new Map(dishes.map((dish) => [dish.id, dish]));
+    const lineRows = order.lines.map((line) => {
+      const dish = dishById.get(line.dishId);
+      const name = dish?.name ?? `Dish ${line.dishId}`;
+      const lineTotal = (dish?.priceSantim ?? 0) * line.quantity;
+      return { quantity: line.quantity, name, priceSantim: lineTotal };
+    });
+    const linesHtml = lineRows.map((line) => `<tr><td>${line.quantity} × ${escapeHtml(line.name)}</td><td align="right">${formatEtb(line.priceSantim)}</td></tr>`).join('\n');
+    const linesText = lineRows.map((line) => `${line.quantity} x ${line.name}    ${formatEtb(line.priceSantim)}`).join('\n');
+    const appUrl = (this.config.get<string>('APP_URL') ?? 'http://localhost:3000').replace(/\/$/, '');
+    const orderUrl = `${appUrl}/orders/${order.id}`;
+    const total = formatEtb(order.totalSantim);
+
+    const templateDir = typeof __dirname === 'string'
+      ? join(__dirname, 'templates')
+      : join(process.cwd(), 'src', 'notifications', 'templates');
+    const [header, bodyTemplate, footer, textTemplate] = await Promise.all([
+      readFile(join(templateDir, 'header.html'), 'utf8'),
+      readFile(join(templateDir, 'order-confirmed.html'), 'utf8'),
+      readFile(join(templateDir, 'footer.html'), 'utf8'),
+      readFile(join(templateDir, 'order-confirmed.txt'), 'utf8'),
+    ]);
+    const values: Record<string, string> = {
+      customer: escapeHtml(order.customer),
+      restaurantName: escapeHtml(restaurant.name),
+      lines: linesHtml,
+      total,
+      area: escapeHtml(order.area),
+      id: String(order.id),
+      orderUrl: escapeHtml(orderUrl),
+    };
+    const htmlBody = renderTemplate(bodyTemplate, values);
+    const html = `${header}${htmlBody}${footer}`;
+    const text = renderTemplate(textTemplate, {
+      customer: order.customer, restaurantName: restaurant.name, lines: linesText, total,
+      area: order.area, id: String(order.id), orderUrl,
+    });
+    const subject = `${restaurant.name} order confirmed — ${total}`;
+
+    const message: SendMailInput = { to: owner.email, subject, html, text, idempotencyKey };
+    await this.mailer.send(message);
+  }
+}
+
+export function formatEtb(amountSantim: number): string {
+  return `${(amountSantim / 100).toFixed(2)} ETB`;
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character] ?? character);
+}
+
+function renderTemplate(template: string, values: Record<string, string>): string {
+  return template.replace(/\{\{([a-zA-Z]+)\}\}/g, (_match, key: string) => values[key] ?? '');
+}

@@ -1,0 +1,12 @@
+Your order is confirmed
+
+Selam {{customer}},
+{{restaurantName}} has your order and is preparing it now.
+
+{{lines}}
+Total: {{total}}
+
+Delivering to {{area}}. Order #{{id}}.
+Track this order: {{orderUrl}}
+
+Thank you for choosing Addis Eats.

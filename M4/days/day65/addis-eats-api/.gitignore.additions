@@ -1,0 +1,2 @@
+# Add these lines to the .gitignore that `nest new` generated (check .env is really there):
+.env
