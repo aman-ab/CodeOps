@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: d3244390-62f7-4078-8dc5-4f4fa1c231b4
+
+localResources:
+  specs:
+    - ../openapi.json
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Addis Eats Day 69 Tests (Cleaned): 5d252be1-0d45-40e9-9067-899120d7cf1d

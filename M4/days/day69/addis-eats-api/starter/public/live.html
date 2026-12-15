@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Addis Eats — Live Order Test</title>
+  <style>
+    body{font:16px system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#172033}
+    label{display:block;margin:12px 0 4px}input{width:100%;padding:10px;box-sizing:border-box}
+    button{margin:14px 8px 14px 0;padding:10px 16px;cursor:pointer}
+    pre{background:#101827;color:#d9e5f5;padding:16px;min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .hint{color:#596579;font-size:14px}
+  </style>
+</head>
+<body>
+  <h1>Addis Eats — Live Order Test</h1>
+  <p class="hint">Development-only test client. Use your own local API and test accounts. Open this page in two browser tabs to observe live updates.</p>
+  <label for="token">Access token (not the refresh token)</label>
+  <input id="token" type="password" autocomplete="off" placeholder="Paste accessToken from /auth/login" />
+  <label for="orderId">Order ID</label>
+  <input id="orderId" type="number" min="1" value="1" />
+  <button id="connect">Connect and watch</button>
+  <button id="disconnect" disabled>Disconnect</button>
+  <h2>Connection and event log</h2>
+  <pre id="log">Not connected.</pre>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const logBox = document.getElementById('log');
+    const write = (message, data) => {
+      logBox.textContent += `\n${new Date().toLocaleTimeString()} ${message}` +
+        (data === undefined ? '' : ` ${JSON.stringify(data)}`);
+      logBox.scrollTop = logBox.scrollHeight;
+    };
+    let socket;
+    const orderId = () => Number(document.getElementById('orderId').value);
+    document.getElementById('connect').onclick = () => {
+      const token = document.getElementById('token').value.trim();
+      if (!token) return write('Paste an access token first.');
+      if (socket) socket.disconnect();
+      logBox.textContent = 'Connecting…';
+      socket = io(`${location.protocol}//${location.host}/orders`, {
+        auth: { token }, reconnection: true, reconnectionAttempts: Infinity,
+      });
+      socket.on('connect', async () => {
+        write('connected', { socketId: socket.id });
+        socket.emit('watchOrder', { orderId: orderId() }, ack => write('watch acknowledgement', ack));
+        // REST is the source of truth; this catches updates missed while offline.
+        try {
+          const response = await fetch(`/api/v1/orders/${orderId()}`, { headers: { Authorization: `Bearer ${token}` } });
+          const current = await response.json();
+          write('REST catch-up after connect', { httpStatus: response.status, order: current });
+        } catch (error) { write('REST catch-up failed', String(error)); }
+      });
+      socket.on('order.status', event => write('order.status', event));
+      socket.on('order.created', event => write('order.created (restaurant room)', event));
+      socket.on('exception', error => write('socket exception', error));
+      socket.on('connect_error', error => write('connect_error', error.message));
+      socket.on('disconnect', reason => write('disconnected', reason));
+      document.getElementById('disconnect').disabled = false;
+    };
+    document.getElementById('disconnect').onclick = () => {
+      if (socket) socket.disconnect();
+      document.getElementById('disconnect').disabled = true;
+    };
+  </script>
+</body>
+</html>

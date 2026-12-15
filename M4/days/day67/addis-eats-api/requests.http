@@ -1,0 +1,27 @@
+### Day 67 — submit a support message (public endpoint)
+POST http://localhost:3000/api/v1/support-messages
+Content-Type: application/json
+
+{
+  "message": "My food never arrived"
+}
+
+### Day 67 — list messages and current triage results
+GET http://localhost:3000/api/v1/support-messages
+
+### Day 67 — Amharic complaint
+POST http://localhost:3000/api/v1/support-messages
+Content-Type: application/json
+
+{
+  "message": "የኔ ምግብ አልደረሰም"
+}
+
+### Day 67 — invalid request (must return 400)
+POST http://localhost:3000/api/v1/support-messages
+Content-Type: application/json
+
+{
+  "message": "x",
+  "phone": "+251911000000"
+}
