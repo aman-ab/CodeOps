@@ -9,9 +9,9 @@ body:
   type: json
   content: "{\r
 
-    \  \"email\": \"almaz@example.et\",\r
+    \  \"email\": \"staff@addis-eats.et\",\r
 
-    \  \"password\": \"Almaz-Passw0rd!\"\r
+    \  \"password\": \"Staff-Passw0rd!\"\r
 
     }"
 scripts:
