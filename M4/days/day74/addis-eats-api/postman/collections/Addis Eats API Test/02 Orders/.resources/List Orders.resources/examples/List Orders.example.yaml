@@ -1,0 +1,173 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/orders"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    x-request-id: e0026330-9d43-4b30-980f-86aceb16e698
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "2001"
+    ETag: W/"7d1-sAcUtRXJKpg6k1arqyUTWaIgpzk"
+    Date: Sun, 13 Dec 2026 08:49:10 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 1,
+            "customer": "Almaz Bekele",
+            "customerId": 2,
+            "area": "Bole",
+            "status": "PENDING",
+            "restaurantId": 1,
+            "lines": [],
+            "totalSantim": 24000
+          },
+          {
+            "id": 2,
+            "customer": "Dawit Haile",
+            "customerId": 3,
+            "courierId": 4,
+            "area": "Kazanchis",
+            "status": "PREPARING",
+            "restaurantId": 3,
+            "lines": [],
+            "totalSantim": 31500
+          },
+          {
+            "id": 3,
+            "customer": "Almaz Bekele",
+            "customerId": 2,
+            "courierId": 4,
+            "area": "Piassa",
+            "status": "ON_THE_WAY",
+            "restaurantId": 4,
+            "lines": [],
+            "totalSantim": 18000
+          },
+          {
+            "id": 4,
+            "customer": "Dawit Haile",
+            "customerId": 3,
+            "area": "Megenagna",
+            "status": "DELIVERED",
+            "restaurantId": 2,
+            "lines": [],
+            "totalSantim": 45000
+          },
+          {
+            "id": 5,
+            "customer": "Almaz Bekele",
+            "customerId": 2,
+            "area": "Bole",
+            "status": "PENDING",
+            "restaurantId": 2,
+            "lines": [],
+            "totalSantim": 52000
+          },
+          {
+            "id": 6,
+            "customer": "Dawit Haile",
+            "customerId": 3,
+            "area": "Bole",
+            "status": "DELIVERED",
+            "restaurantId": 1,
+            "lines": [],
+            "totalSantim": 29000
+          },
+          {
+            "id": 7,
+            "customer": "Almaz Bekele",
+            "customerId": 2,
+            "area": "Kazanchis",
+            "status": "CANCELLED",
+            "restaurantId": 3,
+            "lines": [],
+            "totalSantim": 12000
+          },
+          {
+            "id": 8,
+            "customer": "Dawit Haile",
+            "customerId": 3,
+            "area": "Piassa",
+            "status": "PENDING",
+            "restaurantId": 4,
+            "lines": [],
+            "totalSantim": 36000
+          },
+          {
+            "id": 9,
+            "customer": "Almaz Bekele",
+            "customerId": 2,
+            "courierId": 4,
+            "area": "Megenagna",
+            "status": "PREPARING",
+            "restaurantId": 1,
+            "lines": [],
+            "totalSantim": 27500
+          },
+          {
+            "id": 10,
+            "customer": "Dawit Haile",
+            "customerId": 3,
+            "courierId": 4,
+            "area": "Bole",
+            "status": "ON_THE_WAY",
+            "restaurantId": 2,
+            "lines": [],
+            "totalSantim": 41000
+          },
+          {
+            "id": 11,
+            "customer": "Almaz Bekele",
+            "customerId": 2,
+            "area": "Kazanchis",
+            "status": "PENDING",
+            "restaurantId": 1,
+            "lines": [],
+            "totalSantim": 15000
+          },
+          {
+            "id": 12,
+            "customer": "Dawit Haile",
+            "customerId": 3,
+            "courierId": 4,
+            "area": "Piassa",
+            "status": "DELIVERED",
+            "restaurantId": 4,
+            "lines": [],
+            "totalSantim": 60000
+          },
+          {
+            "id": 13,
+            "customer": "Almaz Bekele",
+            "customerId": 2,
+            "area": "Megenagna",
+            "status": "PENDING",
+            "restaurantId": 3,
+            "lines": [],
+            "totalSantim": 22000
+          },
+          {
+            "id": 14,
+            "customer": "Dawit Haile",
+            "customerId": 3,
+            "area": "Bole",
+            "status": "CANCELLED",
+            "restaurantId": 2,
+            "lines": [],
+            "totalSantim": 9500
+          }
+        ],
+        "total": 14,
+        "limit": 20,
+        "offset": 0
+      }
+order: 1000

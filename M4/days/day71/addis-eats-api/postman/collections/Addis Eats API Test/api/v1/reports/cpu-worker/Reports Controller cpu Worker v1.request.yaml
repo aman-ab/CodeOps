@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/reports/cpu-worker?ms=3136.3467534187093"
+method: GET
+queryParams:
+  ms: "3136.3467534187093"
+examples: ./.resources/Reports Controller cpu Worker v1.resources/examples
+order: 1000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/orders"
+method: POST
+headers:
+  Authorization: Bearer {{customerToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"area":"Bole","phone":"0911000000","restaurantId":4,"lines":[{"dishId":8,"quantity":2}]}'
+examples: ./.resources/Create Order.resources/examples
+order: 2000

@@ -1,0 +1,62 @@
+$kind: http-example
+name: Create Order
+request:
+  url: "{{baseUrl}}/api/v1/orders"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"customer\": \"Test Customer\",\r
+
+      \  \"area\": \"Bole\",\r
+
+      \  \"restaurantId\": 4,\r
+
+      \  \"lines\": [\r
+
+      \    {\r
+
+      \      \"dishId\": 8,\r
+
+      \      \"quantity\": 2\r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    x-request-id: 98c4246b-b68d-4855-b76a-244644253915
+    Cache-Control: no-store
+    Location: /api/v1/orders/17
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "157"
+    ETag: W/"9d-yNb1W9QtL1bBscwO0Uy+Ra35Om0"
+    Date: Sun, 13 Dec 2026 11:36:23 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 17,
+        "customer": "Test Customer",
+        "customerId": 2,
+        "area": "Bole",
+        "restaurantId": 4,
+        "lines": [
+          {
+            "dishId": 8,
+            "quantity": 2
+          }
+        ],
+        "totalSantim": 54000,
+        "status": "PENDING"
+      }
+order: 2000

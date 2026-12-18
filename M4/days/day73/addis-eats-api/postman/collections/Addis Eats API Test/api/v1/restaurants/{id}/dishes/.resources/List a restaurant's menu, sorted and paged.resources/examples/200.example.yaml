@@ -1,0 +1,50 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/restaurants/:id/dishes?limit=20&offset=0&restaurantId=1&sort=-priceSantim"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: limit
+      value: "20"
+    - key: offset
+      value: "0"
+    - key: restaurantId
+      value: "1"
+    - key: sort
+      value: -priceSantim
+      description: "Fields: id, name, priceSantim. A leading minus means descending."
+  pathVariables:
+    id: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 1,
+            "restaurantId": 1,
+            "name": "Doro Wat",
+            "priceSantim": 32000,
+            "imageUrl": {},
+            "thumbnailUrl": {}
+          },
+          {
+            "id": 1,
+            "restaurantId": 1,
+            "name": "Doro Wat",
+            "priceSantim": 32000,
+            "imageUrl": {},
+            "thumbnailUrl": {}
+          }
+        ],
+        "total": 8,
+        "limit": 20,
+        "offset": 0
+      }
+order: 1000

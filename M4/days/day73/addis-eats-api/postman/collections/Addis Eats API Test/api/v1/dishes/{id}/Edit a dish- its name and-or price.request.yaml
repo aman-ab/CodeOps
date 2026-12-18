@@ -1,0 +1,19 @@
+$kind: http-request
+name: "Edit a dish: its name and/or price"
+description: A restaurant may edit only the dishes on ITS OWN menu; staff may edit any. A dish's existence is public, so editing someone else's answers 403, not 404.
+url: "{{baseUrl}}/api/v1/dishes/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3136.3467534187093"
+body:
+  type: json
+  content: "{}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Edit a dish- its name and-or price.resources/examples
+order: 3000

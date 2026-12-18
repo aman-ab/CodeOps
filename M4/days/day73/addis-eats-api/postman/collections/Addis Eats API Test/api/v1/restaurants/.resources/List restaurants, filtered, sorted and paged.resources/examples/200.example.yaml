@@ -1,0 +1,51 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/restaurants?limit=20&offset=0&isOpen=true&sort=area,-name&area=Bole,Piassa"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: limit
+      value: "20"
+    - key: offset
+      value: "0"
+    - key: isOpen
+      value: "true"
+    - key: sort
+      value: area,-name
+      description: "Fields: name, area. A leading minus means descending. First key wins ties."
+    - key: area
+      value: Bole,Piassa
+      description: "Delivery area: Bole, Kazanchis, Piassa or Megenagna. Any letter case. Several allowed, comma separated."
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 1,
+            "name": "Yod Abyssinia",
+            "area": "Bole",
+            "isOpen": true,
+            "imageUrl": {},
+            "thumbnailUrl": {}
+          },
+          {
+            "id": 1,
+            "name": "Yod Abyssinia",
+            "area": "Bole",
+            "isOpen": true,
+            "imageUrl": {},
+            "thumbnailUrl": {}
+          }
+        ],
+        "total": 4,
+        "limit": 20,
+        "offset": 0
+      }
+order: 1000

@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/auth/login"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"email\": \"almaz@example.et\",\r
+
+      \  \"password\": \"Almaz-Passw0rd!\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    x-request-id: 139eec67-18df-459c-826e-98b2cd64e2a4
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "537"
+    ETag: W/"219-2+wZzJaQ8WyrKkDrUkRmVilmspk"
+    Date: Sun, 13 Dec 2026 10:51:31 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "accessToken": "{{json_web_token_0ae9}}",
+        "refreshToken": "{{json_web_token_1c03}}"
+      }
+order: 1000

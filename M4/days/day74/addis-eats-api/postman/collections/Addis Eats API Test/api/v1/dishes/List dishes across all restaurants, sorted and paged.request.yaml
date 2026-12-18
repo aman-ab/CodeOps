@@ -1,0 +1,18 @@
+$kind: http-request
+description: Prices are whole santim. Use `?restaurantId=` for one restaurant, or `GET /restaurants/{id}/dishes`.
+url: "{{baseUrl}}/api/v1/dishes?limit=20&offset=0&restaurantId=1&sort=-priceSantim"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: limit
+    value: "20"
+  - key: offset
+    value: "0"
+  - key: restaurantId
+    value: "1"
+  - key: sort
+    value: -priceSantim
+    description: "Fields: id, name, priceSantim. A leading minus means descending."
+examples: ./.resources/List dishes across all restaurants, sorted and paged.resources/examples
+order: 2000

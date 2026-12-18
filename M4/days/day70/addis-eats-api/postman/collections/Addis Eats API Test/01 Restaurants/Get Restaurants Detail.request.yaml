@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/restaurants/4"
+method: GET
+examples: ./.resources/Get Restaurants Detail.resources/examples
+order: 2000

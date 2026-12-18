@@ -1,0 +1,35 @@
+$kind: http-example
+name: Your role may not cancel orders, or it is your order but the kitchen has already started (it is no longer PENDING)
+request:
+  url: "{{baseUrl}}/api/v1/orders/:id"
+  method: DELETE
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: ""
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "statusCode": 404,
+        "message": [
+          "string",
+          "string"
+        ],
+        "path": "/api/v1/orders/99999",
+        "timestamp": "2026-11-21T08:30:00.000Z",
+        "requestId": {}
+      }
+order: 4000

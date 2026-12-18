@@ -1,0 +1,29 @@
+$kind: http-request
+description: A customer sees their own orders, a courier the orders assigned to them, staff every order. `total` counts only what you may see. Oldest first unless `sort` says otherwise (`?sort=-id` for newest).
+url: "{{baseUrl}}/api/v1/orders?limit=20&offset=0&status=PENDING,PREPARING&sort=area,-totalSantim&fields=id,status&area=Bole,Piassa"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: limit
+    value: "20"
+  - key: offset
+    value: "0"
+  - key: status
+    value: PENDING,PREPARING
+    description: "One or more of: PENDING, PREPARING, ON_THE_WAY, DELIVERED, CANCELLED. Comma separated."
+  - key: sort
+    value: area,-totalSantim
+    description: "Fields: id, customer, totalSantim. A leading minus means descending. Use -id for newest first."
+  - key: fields
+    value: id,status
+    description: "Return only these fields of each order (a smaller response). Any of: id, customer, customerId, courierId, area, status, restaurantId, totalSantim."
+  - key: area
+    value: Bole,Piassa
+    description: "Delivery area: Bole, Kazanchis, Piassa or Megenagna. Any letter case. Several allowed, comma separated."
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/List the orders you may see, filtered, sorted and paged.resources/examples
+order: 2000

@@ -1,0 +1,36 @@
+$kind: http-example
+name: Created. The Location header holds the new restaurant's address, /api/v1/restaurants/{id}.
+request:
+  url: "{{baseUrl}}/api/v1/restaurants"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "area": "Kazanchis"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "name": "Yod Abyssinia",
+        "area": "Bole",
+        "isOpen": true,
+        "imageUrl": {},
+        "thumbnailUrl": {}
+      }
+order: 1000

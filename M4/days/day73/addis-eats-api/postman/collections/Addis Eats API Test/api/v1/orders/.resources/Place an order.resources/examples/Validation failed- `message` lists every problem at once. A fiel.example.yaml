@@ -1,0 +1,44 @@
+$kind: http-example
+name: "Validation failed: `message` lists every problem at once. A field the API does not know (such as totalSantim) is also a 400"
+request:
+  url: "{{baseUrl}}/api/v1/orders"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "area": "Bole",
+        "lines": [
+          {
+            "dishId": 1,
+            "quantity": 2
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "statusCode": 404,
+        "message": [
+          "string",
+          "string"
+        ],
+        "path": "/api/v1/orders/99999",
+        "timestamp": "2026-11-21T08:30:00.000Z",
+        "requestId": {}
+      }
+order: 2000

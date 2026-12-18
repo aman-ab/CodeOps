@@ -1,0 +1,5 @@
+$kind: http-request
+url: ""
+method: GET
+examples: ./.resources/Get Restaurants Detail.resources/examples
+order: 2000

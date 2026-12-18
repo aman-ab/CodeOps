@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Closed restaurants still appear: check `isOpen`, or ask for open ones only with `?isOpen=true`. Sorted by name unless `sort` says otherwise."
+url: "{{baseUrl}}/api/v1/restaurants?limit=20&offset=0&isOpen=true&sort=area,-name&area=Bole,Piassa"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: limit
+    value: "20"
+  - key: offset
+    value: "0"
+  - key: isOpen
+    value: "true"
+  - key: sort
+    value: area,-name
+    description: "Fields: name, area. A leading minus means descending. First key wins ties."
+  - key: area
+    value: Bole,Piassa
+    description: "Delivery area: Bole, Kazanchis, Piassa or Megenagna. Any letter case. Several allowed, comma separated."
+examples: ./.resources/List restaurants, filtered, sorted and paged.resources/examples
+order: 3000

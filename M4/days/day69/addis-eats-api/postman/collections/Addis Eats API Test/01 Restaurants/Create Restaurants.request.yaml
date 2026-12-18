@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/restaurants"
+method: POST
+headers:
+  Authorization: Bearer {{staffToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"name":"Test Restaurant","area":"Bole","isOpen":true}'
+examples: ./.resources/Create Restaurants.resources/examples
+order: 4000

@@ -1,0 +1,21 @@
+$kind: http-example
+name: The order no longer exists. Empty body.
+request:
+  url: "{{baseUrl}}/api/v1/orders/:id"
+  method: DELETE
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: ""
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

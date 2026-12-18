@@ -54,6 +54,9 @@ export class NotificationsService {
     if (running) return running;
     const work = this.sendOrderConfirmation(order, idempotencyKey)
       .then(async () => { this.sent.add(idempotencyKey); await redis.set(sentKey, '1'); })
+      .catch((error: unknown) => {
+        this.logger.error({ orderId: order.id, error }, 'order confirmation email failed');
+      })
       .finally(() => { this.inFlight.delete(idempotencyKey); });
     this.inFlight.set(idempotencyKey, work);
     return work;
@@ -82,7 +85,9 @@ export class NotificationsService {
     const orderUrl = `${appUrl}/orders/${order.id}`;
     const total = formatEtb(order.totalSantim);
 
-    const templateDir = join(__dirname, 'templates');
+    const templateDir = typeof __dirname === 'undefined'
+      ? join(process.cwd(), 'src', 'notifications', 'templates')
+      : join(__dirname, 'templates');
     const [header, bodyTemplate, footer, textTemplate] = await Promise.all([
       readFile(join(templateDir, 'header.html'), 'utf8'),
       readFile(join(templateDir, 'order-confirmed.html'), 'utf8'),

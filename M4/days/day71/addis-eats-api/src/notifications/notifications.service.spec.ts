@@ -1,5 +1,6 @@
 import { NotificationsService } from './notifications.service';
 import type { Order } from '../orders/order.types';
+import { jest } from '@jest/globals';
 
 describe('NotificationsService order confirmation', () => {
   const order: Order = {
@@ -20,15 +21,28 @@ describe('NotificationsService order confirmation', () => {
     const dishes = { findByIds: jest.fn().mockReturnValue([{ id: 1, name: 'Doro Wat', priceSantim: 32000 }]) };
     const config = { get: jest.fn().mockReturnValue('http://localhost:3000') };
     const logger = { info: jest.fn(), error: jest.fn(), warn: jest.fn(), debug: jest.fn(), verbose: jest.fn() };
-    return new NotificationsService(mailer as never, users as never, restaurants as never, dishes as never, config as never, logger as never);
+    const redis = { get: jest.fn().mockResolvedValue(null), set: jest.fn().mockResolvedValue('OK') };
+    const queue = { client: Promise.resolve(redis), add: jest.fn().mockResolvedValue(undefined) };
+    return new NotificationsService(
+      mailer as never,
+      users as never,
+      restaurants as never,
+      dishes as never,
+      config as never,
+      logger as never,
+      queue as never,
+    );
   }
 
   it('sends only once for the same order, including concurrent calls', async () => {
     const send = jest.fn().mockResolvedValue(undefined);
     const service = createService(send);
 
-    await Promise.all([service.orderPlaced(order), service.orderPlaced(order)]);
-    await service.orderPlaced(order);
+    await Promise.all([
+      service.sendQueuedConfirmation(order, 'order-confirmed:901'),
+      service.sendQueuedConfirmation(order, 'order-confirmed:901'),
+    ]);
+    await service.sendQueuedConfirmation(order, 'order-confirmed:901');
 
     expect(send).toHaveBeenCalledTimes(1);
     expect(send.mock.calls[0][0].idempotencyKey).toBe('order-confirmed:901');
@@ -42,7 +56,7 @@ describe('NotificationsService order confirmation', () => {
     const send = jest.fn().mockRejectedValue(new Error('provider unavailable'));
     const service = createService(send);
 
-    await expect(service.orderPlaced(order)).resolves.toBeUndefined();
+    await expect(service.sendQueuedConfirmation(order, 'order-confirmed:901')).resolves.toBeUndefined();
     expect(send).toHaveBeenCalledTimes(1);
   });
 });

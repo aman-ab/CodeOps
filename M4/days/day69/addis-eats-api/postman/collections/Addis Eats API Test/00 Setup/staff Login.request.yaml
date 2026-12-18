@@ -1,0 +1,33 @@
+$kind: http-request
+description: Returns an access token and a refresh token. This is the only call that takes the password besides register.
+url: "{{baseUrl}}/api/v1/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"staff@addis-eats.et\",\r
+
+    \  \"password\": \"Staff-Passw0rd!\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Staff login successful", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response contains access token", function () {
+          const response = pm.response.json();
+
+          pm.expect(response.accessToken).to.be.a("string");
+
+          pm.environment.set("staffToken", response.accessToken);
+      });
+    language: text/javascript
+examples: ./.resources/staff Login.resources/examples
+order: 1000

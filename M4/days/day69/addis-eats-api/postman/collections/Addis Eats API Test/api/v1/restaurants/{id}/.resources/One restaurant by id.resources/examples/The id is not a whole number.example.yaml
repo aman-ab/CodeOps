@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/restaurants/:id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    id: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "statusCode": 404,
+        "message": [
+          "string",
+          "string"
+        ],
+        "path": "/api/v1/orders/99999",
+        "timestamp": "2026-11-21T08:30:00.000Z",
+        "requestId": {}
+      }
+order: 2000

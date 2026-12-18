@@ -1,0 +1,27 @@
+$kind: http-example
+name: Image processed into a full WebP and thumbnail.
+request:
+  url: "{{baseUrl}}/api/v1/restaurants/:id/image"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: multipart/form-data
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: ""
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: file
+        src:
+          - ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

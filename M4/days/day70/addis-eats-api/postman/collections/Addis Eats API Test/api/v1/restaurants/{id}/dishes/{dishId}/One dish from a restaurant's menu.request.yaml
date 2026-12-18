@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/restaurants/:id/dishes/:dishId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "3136.3467534187093"
+  dishId: "3136.3467534187093"
+examples: ./.resources/One dish from a restaurant's menu.resources/examples
+order: 1000

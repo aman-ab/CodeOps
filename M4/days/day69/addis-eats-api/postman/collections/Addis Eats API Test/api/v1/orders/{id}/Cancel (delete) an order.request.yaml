@@ -1,0 +1,17 @@
+$kind: http-request
+description: A customer may cancel their own order while it is PENDING. Staff may cancel any order, and for staff it is idempotent (204 every time). For a customer, an order that is gone answers 404, like an order that is not theirs.
+url: "{{baseUrl}}/api/v1/orders/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  id: "3136.3467534187093"
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Cancel (delete) an order.resources/examples
+order: 3000

@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/restaurants"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Restaurants request returns 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response is valid JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response contains restaurant data", function () {
+          const data = pm.response.json();
+
+          pm.expect(data).to.exist;
+          pm.expect(data.items).to.be.an("array");
+      });
+    language: text/javascript
+examples: ./.resources/List Restaurants.resources/examples
+order: 1000

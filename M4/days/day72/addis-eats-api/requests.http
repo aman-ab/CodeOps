@@ -1,0 +1,49 @@
+### Day 67 — submit a support message (public endpoint)
+POST http://localhost:3000/api/v1/support-messages
+Content-Type: application/json
+
+{
+  "message": "My food never arrived"
+}
+
+### Day 67 — list messages and current triage results
+GET http://localhost:3000/api/v1/support-messages
+
+### Day 67 — Amharic complaint
+POST http://localhost:3000/api/v1/support-messages
+Content-Type: application/json
+
+{
+  "message": "የኔ ምግብ አልደረሰም"
+}
+
+### Day 67 — invalid request (must return 400)
+POST http://localhost:3000/api/v1/support-messages
+Content-Type: application/json
+
+{
+  "message": "x",
+  "phone": "+251911000000"
+}
+
+### DAY 68 — event-loop blocking demonstration (development only)
+GET http://localhost:3000/api/v1/debug/block?ms=3000
+
+### DAY 68 — CPU work moved to a worker thread (requires JWT)
+GET http://localhost:3000/api/v1/reports/cpu-worker?ms=3000
+Authorization: Bearer {{accessToken}}
+
+### DAY 68 — manually enqueue the orphan sweep (development only)
+POST http://localhost:3000/api/v1/debug/sweep-orphans
+
+### DAY 68 — support triage is queued; POST returns PENDING
+POST http://localhost:3000/api/v1/support-messages
+Content-Type: application/json
+
+{
+  "message": "My delivery has not arrived and it is already late."
+}
+
+### DAY 68 — inspect support triage (requires JWT)
+GET http://localhost:3000/api/v1/support-messages
+Authorization: Bearer {{accessToken}}

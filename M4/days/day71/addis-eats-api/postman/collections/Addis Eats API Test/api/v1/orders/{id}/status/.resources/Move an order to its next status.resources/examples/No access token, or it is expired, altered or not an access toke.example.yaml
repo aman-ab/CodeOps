@@ -1,0 +1,40 @@
+$kind: http-example
+name: No access token, or it is expired, altered or not an access token. Log in again, or call POST /auth/refresh
+request:
+  url: "{{baseUrl}}/api/v1/orders/:id/status"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: ""
+  body:
+    type: json
+    content: |-
+      {
+        "status": "PREPARING"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "statusCode": 404,
+        "message": [
+          "string",
+          "string"
+        ],
+        "path": "/api/v1/orders/99999",
+        "timestamp": "2026-11-21T08:30:00.000Z",
+        "requestId": {}
+      }
+order: 3000

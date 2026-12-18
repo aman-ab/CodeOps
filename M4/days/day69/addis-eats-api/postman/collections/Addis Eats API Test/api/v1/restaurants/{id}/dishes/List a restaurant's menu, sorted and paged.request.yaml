@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/restaurants/:id/dishes?limit=20&offset=0&restaurantId=1&sort=-priceSantim"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: limit
+    value: "20"
+  - key: offset
+    value: "0"
+  - key: restaurantId
+    value: "1"
+  - key: sort
+    value: -priceSantim
+    description: "Fields: id, name, priceSantim. A leading minus means descending."
+pathVariables:
+  id: "3136.3467534187093"
+examples: ./.resources/List a restaurant's menu, sorted and paged.resources/examples
+order: 2000

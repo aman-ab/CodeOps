@@ -1,0 +1,19 @@
+$kind: http-request
+description: The server assigns the id. Open by default. Staff only.
+url: "{{baseUrl}}/api/v1/restaurants"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "area": "Kazanchis"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Add a restaurant.resources/examples
+order: 4000

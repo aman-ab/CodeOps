@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/auth/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"almaz@example.et\",\r
+
+    \  \"password\": \"Almaz-Passw0rd!\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      const customerData = pm.response.json();
+      pm.environment.set("customerToken", customerData.accessToken);
+    language: text/javascript
+examples: ./.resources/Customer Login.resources/examples
+order: 2000

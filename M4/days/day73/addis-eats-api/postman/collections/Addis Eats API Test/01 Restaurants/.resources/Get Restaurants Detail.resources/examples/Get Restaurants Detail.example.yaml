@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/restaurants/4"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    x-request-id: de6e037f-c1a0-4c6f-8fcf-f8722c9775ee
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "102"
+    ETag: W/"66-5Hy/bHfZF3hfVwBkg6WhW4XOs98"
+    Date: Sun, 13 Dec 2026 07:30:15 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 4,
+        "name": "Dashen Traditional",
+        "area": "Piassa",
+        "isOpen": true,
+        "imageUrl": null,
+        "thumbnailUrl": null
+      }
+order: 1000

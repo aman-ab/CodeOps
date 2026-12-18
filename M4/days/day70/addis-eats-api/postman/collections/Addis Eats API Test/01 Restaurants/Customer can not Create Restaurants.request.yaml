@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/restaurants"
+method: POST
+headers:
+  Authorization: Bearer {{customerToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"name":"Forbidden Restaurant","area":"Bole","isOpen":true}'
+examples: ./.resources/Customer can not Create Restaurants.resources/examples
+order: 3000

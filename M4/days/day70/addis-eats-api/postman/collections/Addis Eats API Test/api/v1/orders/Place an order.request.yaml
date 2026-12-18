@@ -1,0 +1,25 @@
+$kind: http-request
+description: "The order belongs to the caller (taken from the token, never from the body). The server prices it from the dishes: never send a total. Checked in this order: the restaurant exists (404), it is open (409), every dish exists (404) and is on its menu (422). Only customers (and staff) may place orders."
+url: "{{baseUrl}}/api/v1/orders"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "area": "Bole",
+      "lines": [
+        {
+          "dishId": 1,
+          "quantity": 2
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Place an order.resources/examples
+order: 3000

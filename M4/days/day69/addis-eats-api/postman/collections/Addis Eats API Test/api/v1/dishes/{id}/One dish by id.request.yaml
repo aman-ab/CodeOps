@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/dishes/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "3136.3467534187093"
+examples: ./.resources/One dish by id.resources/examples
+order: 2000

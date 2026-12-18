@@ -1,0 +1,22 @@
+[
+  {"text":"My food never arrived","expect":{"category":"DELIVERY_FAILURE","urgency":"HIGH"}},
+  {"text":"The courier has not delivered my order","expect":{"category":"DELIVERY_FAILURE"}},
+  {"text":"Where is my food? It is very late","expect":{"category":"DELIVERY_FAILURE"}},
+  {"text":"I ordered lunch but the delivery is missing","expect":{"category":"DELIVERY_FAILURE"}},
+  {"text":"የኔ ምግብ አልደረሰም","expect":{"category":"DELIVERY_FAILURE"}},
+  {"text":"My order did not arrive today","expect":{"category":"DELIVERY_FAILURE"}},
+  {"text":"The doro wat was cold","expect":{"category":"FOOD_QUALITY"}},
+  {"text":"The food arrived spoiled","expect":{"category":"FOOD_QUALITY"}},
+  {"text":"There was hair in my food","expect":{"category":"FOOD_QUALITY"}},
+  {"text":"My injera is cold and tastes bad","expect":{"category":"FOOD_QUALITY"}},
+  {"text":"ምግቡ ቀዝቃዛ ነበር","expect":{"category":"FOOD_QUALITY"}},
+  {"text":"TeleBirr took the money twice","expect":{"category":"PAYMENT","urgency":"HIGH"}},
+  {"text":"I was charged twice for one order","expect":{"category":"PAYMENT","urgency":"HIGH"}},
+  {"text":"I need help with my payment","expect":{"category":"PAYMENT"}},
+  {"text":"Please refund my money","expect":{"category":"PAYMENT","urgency":"HIGH"}},
+  {"text":"ቴሌብር ገንዘቤን ሁለት ጊዜ ቆረጠ","expect":{"category":"PAYMENT"}},
+  {"text":"I cannot log in to my account","expect":{"category":"ACCOUNT"}},
+  {"text":"I forgot my password","expect":{"category":"ACCOUNT"}},
+  {"text":"How do I change my phone number?","expect":{"category":"ACCOUNT"}},
+  {"text":"What are your restaurant opening hours?","expect":{"category":"OTHER"}}
+]

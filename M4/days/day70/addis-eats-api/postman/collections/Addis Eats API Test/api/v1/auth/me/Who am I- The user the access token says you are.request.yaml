@@ -1,0 +1,13 @@
+$kind: http-request
+name: Who am I? The user the access token says you are
+description: "Reads the token only (no lookup). Roles are a snapshot from login: they update when you refresh."
+url: "{{baseUrl}}/api/v1/auth/me"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Who am I- The user the access token says you are.resources/examples
+order: 1000

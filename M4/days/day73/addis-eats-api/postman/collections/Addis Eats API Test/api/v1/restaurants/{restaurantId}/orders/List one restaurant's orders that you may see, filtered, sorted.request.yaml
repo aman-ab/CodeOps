@@ -1,0 +1,32 @@
+$kind: http-request
+name: List one restaurant's orders that you may see, filtered, sorted and paged
+description: Same filters and the same visibility as `GET /orders` (a customer sees only their own, a courier only theirs, staff all). A restaurant with no orders you may see answers an empty page, not a 404.
+url: "{{baseUrl}}/api/v1/restaurants/:restaurantId/orders?limit=20&offset=0&status=PENDING,PREPARING&sort=area,-totalSantim&fields=id,status&area=Bole,Piassa"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: limit
+    value: "20"
+  - key: offset
+    value: "0"
+  - key: status
+    value: PENDING,PREPARING
+    description: "One or more of: PENDING, PREPARING, ON_THE_WAY, DELIVERED, CANCELLED. Comma separated."
+  - key: sort
+    value: area,-totalSantim
+    description: "Fields: id, customer, totalSantim. A leading minus means descending. Use -id for newest first."
+  - key: fields
+    value: id,status
+    description: "Return only these fields of each order (a smaller response). Any of: id, customer, customerId, courierId, area, status, restaurantId, totalSantim."
+  - key: area
+    value: Bole,Piassa
+    description: "Delivery area: Bole, Kazanchis, Piassa or Megenagna. Any letter case. Several allowed, comma separated."
+pathVariables:
+  restaurantId: "3136.3467534187093"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/List one restaurant's orders that you may see, filtered, sorted.resources/examples
+order: 1000

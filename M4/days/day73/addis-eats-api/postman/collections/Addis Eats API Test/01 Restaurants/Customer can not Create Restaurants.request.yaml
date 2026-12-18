@@ -1,0 +1,5 @@
+$kind: http-request
+url: ""
+method: GET
+examples: ./.resources/Customer can not Create Restaurants.resources/examples
+order: 3000

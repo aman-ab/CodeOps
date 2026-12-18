@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/restaurants/:id/image"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: application/json
+pathVariables:
+  id: "3136.3467534187093"
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Upload or replace a restaurant image (maximum 2 MB).resources/examples
+order: 1000

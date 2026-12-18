@@ -19,7 +19,7 @@
     "test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
     "test:debug": "node --inspect-brk --experimental-vm-modules -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json",
-    "test:api": "node -e \"require('fs').mkdirSync('reports',{recursive:true})\" && newman run postman/addis-eats-day69-newman-fixed_postman_collection.json -e postman/addis-eats-local.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/api-tests.html",
+    "test:api": "node -e \"require('fs').mkdirSync('reports',{recursive:true})\" && newman run \"postman/Addis Eats API Test.postman_collection.json\" -e postman/addis-eats-local.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/api-tests.html",
     "audit:deps": "madge --extensions ts --ts-config tsconfig.json --circular src"
   },
   "dependencies": {

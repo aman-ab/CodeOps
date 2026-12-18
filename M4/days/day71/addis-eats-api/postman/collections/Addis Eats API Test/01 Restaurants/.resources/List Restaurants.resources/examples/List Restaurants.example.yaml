@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/restaurants"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    x-request-id: 473ffd52-a24c-41e1-b5f5-9e65d8c9df06
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "433"
+    ETag: W/"1b1-gFwUJTyI1w1K4XSl0GdArS9pBUk"
+    Date: Sun, 13 Dec 2026 07:25:46 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 4,
+            "name": "Dashen Traditional",
+            "area": "Piassa",
+            "isOpen": true,
+            "imageUrl": null,
+            "thumbnailUrl": null
+          },
+          {
+            "id": 3,
+            "name": "Habesha 2000",
+            "area": "Kazanchis",
+            "isOpen": false,
+            "imageUrl": null,
+            "thumbnailUrl": null
+          },
+          {
+            "id": 2,
+            "name": "Kategna",
+            "area": "Bole",
+            "isOpen": true,
+            "imageUrl": null,
+            "thumbnailUrl": null
+          },
+          {
+            "id": 1,
+            "name": "Yod Abyssinia",
+            "area": "Bole",
+            "isOpen": true,
+            "imageUrl": null,
+            "thumbnailUrl": null
+          }
+        ],
+        "total": 4,
+        "limit": 20,
+        "offset": 0
+      }
+order: 1000

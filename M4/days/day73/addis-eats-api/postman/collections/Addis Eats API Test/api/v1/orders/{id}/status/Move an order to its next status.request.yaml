@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Couriers may move only the orders assigned to them, only forward: PREPARING to ON_THE_WAY (pick-up) and ON_THE_WAY to DELIVERED. Staff may make any legal move. Legal moves: PENDING to PREPARING or CANCELLED, PREPARING to ON_THE_WAY or CANCELLED, ON_THE_WAY to DELIVERED."
+url: "{{baseUrl}}/api/v1/orders/:id/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3136.3467534187093"
+body:
+  type: json
+  content: |-
+    {
+      "status": "PREPARING"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Move an order to its next status.resources/examples
+order: 1000

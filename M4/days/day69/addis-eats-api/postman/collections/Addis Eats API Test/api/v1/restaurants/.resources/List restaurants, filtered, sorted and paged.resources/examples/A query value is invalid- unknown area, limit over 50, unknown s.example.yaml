@@ -1,0 +1,39 @@
+$kind: http-example
+name: "A query value is invalid: unknown area, limit over 50, unknown sort field, isOpen that is not true or false"
+request:
+  url: "{{baseUrl}}/api/v1/restaurants?limit=20&offset=0&isOpen=true&sort=area,-name&area=Bole,Piassa"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: limit
+      value: "20"
+    - key: offset
+      value: "0"
+    - key: isOpen
+      value: "true"
+    - key: sort
+      value: area,-name
+      description: "Fields: name, area. A leading minus means descending. First key wins ties."
+    - key: area
+      value: Bole,Piassa
+      description: "Delivery area: Bole, Kazanchis, Piassa or Megenagna. Any letter case. Several allowed, comma separated."
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "statusCode": 404,
+        "message": [
+          "string",
+          "string"
+        ],
+        "path": "/api/v1/orders/99999",
+        "timestamp": "2026-11-21T08:30:00.000Z",
+        "requestId": {}
+      }
+order: 2000

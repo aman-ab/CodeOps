@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: f847a0d6-dfab-4084-9ce4-8c91d26ae51d
+
+localResources:
+  specs:
+    - ../openapi.json
+
+cloudResources:
+  collections:
+    ../postman/collections/Addis Eats API Test: e60d8c45-ee2b-4796-add0-4ab4cbc08ad0

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/support-messages"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "message": "My food never arrived"
+    }
+examples: ./.resources/Submit a support message; AI triage runs in the background.resources/examples
+order: 1000

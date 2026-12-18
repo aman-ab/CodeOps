@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/restaurants/4/dishes"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    x-request-id: 4d8704ab-5423-4803-a9a3-eeae812e622b
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "139"
+    ETag: W/"8b-h97kW3js4PmAhAW1Ij2Qwb515FY"
+    Date: Sun, 13 Dec 2026 08:31:27 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 8,
+            "restaurantId": 4,
+            "name": "Tibs",
+            "priceSantim": 27000,
+            "imageUrl": null,
+            "thumbnailUrl": null
+          }
+        ],
+        "total": 1,
+        "limit": 20,
+        "offset": 0
+      }
+order: 1000

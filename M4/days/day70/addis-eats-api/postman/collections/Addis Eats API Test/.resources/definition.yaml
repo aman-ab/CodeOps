@@ -1,0 +1,19 @@
+$kind: collection
+description: "Food delivery for Addis Ababa. Money is always whole santim (24000 = 240.00 ETB); phone numbers are TeleBirr format (09xxxxxxxx or +2519xxxxxxxx). Every response carries an x-request-id header: quote it when you report a problem. Endpoints with a padlock need an access token: call POST /auth/login, then use Authorize."
+variables:
+  - key: baseUrl
+    value: /
+    disabled: false
+    secret: false
+  - key: json_web_token_0bbi
+    secret: true
+    disabled: false
+  - key: json_web_token_18s6
+    secret: true
+    disabled: false
+  - key: json_web_token_0ae9
+    secret: true
+    disabled: false
+  - key: json_web_token_1c03
+    secret: true
+    disabled: false

@@ -1,0 +1,14 @@
+$kind: http-request
+description: Staff, the customer who placed it, and the courier it is assigned to may read it. For anyone else it answers 404, exactly as if it did not exist.
+url: "{{baseUrl}}/api/v1/orders/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "3136.3467534187093"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/One order by id.resources/examples
+order: 2000
